@@ -66,5 +66,7 @@ PUZZLES: list[Puzzle] = [
            goal='blob', colour='Old Olive', moves=7),
     Puzzle(number=29, name='Velvet Island', seed=715669, max_depth=4,
            goal='blob', colour='Old Olive', moves=9),
+    Puzzle(number=30, name='Restless Orchard', seed=356421, max_depth=2,
+           goal='perimeter', colour='Real Red', moves=5),
     # New puzzles are appended above this line.
 ]
