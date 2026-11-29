@@ -70,5 +70,7 @@ PUZZLES: list[Puzzle] = [
            goal='perimeter', colour='Real Red', moves=5),
     Puzzle(number=31, name='Copper Market', seed=113361, max_depth=2,
            goal='perimeter', colour='Old Olive', moves=5),
+    Puzzle(number=32, name='Hollow Orchard', seed=429177, max_depth=3,
+           goal='blob', colour='Old Olive', moves=7),
     # New puzzles are appended above this line.
 ]
