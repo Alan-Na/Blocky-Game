@@ -558,3 +558,13 @@ def test_perimeter_total_seed356665_depth3() -> None:
     scores = [PerimeterGoal(colour).score(board) for colour in COLOUR_LIST]
     assert all(0 <= score <= 4 * cells for score in scores)
     assert sum(scores) == 4 * cells
+
+
+def test_blob_bound_seed444568_depth2() -> None:
+    """No blob is larger than the number of cells of its colour."""
+    board = _board(444568, 2)
+    counts = _colour_counts(board)
+    for colour in COLOUR_LIST:
+        score = BlobGoal(colour).score(board)
+        assert score <= counts[colour]
+        assert (score > 0) == (counts[colour] > 0)
