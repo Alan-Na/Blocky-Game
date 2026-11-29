@@ -72,5 +72,7 @@ PUZZLES: list[Puzzle] = [
            goal='perimeter', colour='Old Olive', moves=5),
     Puzzle(number=32, name='Hollow Orchard', seed=429177, max_depth=3,
            goal='blob', colour='Old Olive', moves=7),
+    Puzzle(number=33, name='Hollow Grove', seed=194503, max_depth=4,
+           goal='blob', colour='Daffodil Delight', moves=5),
     # New puzzles are appended above this line.
 ]
