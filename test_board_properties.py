@@ -549,3 +549,12 @@ def test_colour_conservation_seed36552_depth4() -> None:
     assert board.rotate(ROT_CCW)
     assert _colour_counts(board) == before
     _check_invariants(board)
+
+
+def test_perimeter_total_seed356665_depth3() -> None:
+    """Perimeter scores over the whole palette add up to the perimeter length."""
+    board = _board(356665, 3)
+    cells = 2 ** 3
+    scores = [PerimeterGoal(colour).score(board) for colour in COLOUR_LIST]
+    assert all(0 <= score <= 4 * cells for score in scores)
+    assert sum(scores) == 4 * cells
