@@ -568,3 +568,13 @@ def test_blob_bound_seed444568_depth2() -> None:
         score = BlobGoal(colour).score(board)
         assert score <= counts[colour]
         assert (score > 0) == (counts[colour] > 0)
+
+
+def test_flatten_shape_seed888270_depth2() -> None:
+    """Flattening gives a square grid of palette colours, 2**depth wide."""
+    grid = flatten(_board(888270, 2))
+    cells = 2 ** 2
+    assert len(grid) == cells
+    for column in grid:
+        assert len(column) == cells
+        assert all(cell in COLOUR_LIST for cell in column)
