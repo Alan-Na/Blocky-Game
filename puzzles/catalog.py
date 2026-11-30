@@ -76,5 +76,7 @@ PUZZLES: list[Puzzle] = [
            goal='blob', colour='Daffodil Delight', moves=5),
     Puzzle(number=34, name='Frozen Canyon', seed=322319, max_depth=3,
            goal='perimeter', colour='Pacific Point', moves=7),
+    Puzzle(number=35, name='Quiet Market', seed=853404, max_depth=3,
+           goal='perimeter', colour='Old Olive', moves=6),
     # New puzzles are appended above this line.
 ]
