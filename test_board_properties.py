@@ -610,3 +610,15 @@ def test_colour_conservation_seed75238_depth3() -> None:
     assert board.rotate(ROT_CCW)
     assert _colour_counts(board) == before
     _check_invariants(board)
+
+
+def test_copy_independence_seed404824_depth3() -> None:
+    """A copy equals the board but shares none of its blocks."""
+    board = _board(404824, 3)
+    duplicate = board.create_copy()
+    assert duplicate == board
+    assert not ({id(b) for b in _blocks(board)}
+                & {id(b) for b in _blocks(duplicate)})
+    duplicate.rotate(ROT_CW)
+    duplicate.swap(SWAP_HORZ)
+    assert board == _board(404824, 3)
