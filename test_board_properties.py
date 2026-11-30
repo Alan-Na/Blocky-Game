@@ -598,3 +598,15 @@ def test_double_swap_seed268443_depth3() -> None:
         _check_invariants(board)
         assert board.swap(direction)
         assert board == original
+
+
+def test_colour_conservation_seed75238_depth3() -> None:
+    """Swaps and rotations move cells around without changing colour counts."""
+    board = _board(75238, 3)
+    before = _colour_counts(board)
+    assert board.swap(SWAP_HORZ)
+    assert board.rotate(ROT_CW)
+    assert board.swap(SWAP_VERT)
+    assert board.rotate(ROT_CCW)
+    assert _colour_counts(board) == before
+    _check_invariants(board)
