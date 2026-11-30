@@ -578,3 +578,12 @@ def test_flatten_shape_seed888270_depth2() -> None:
     for column in grid:
         assert len(column) == cells
         assert all(cell in COLOUR_LIST for cell in column)
+
+
+def test_invariants_seed297432_depth5() -> None:
+    """A freshly generated board satisfies every Block invariant."""
+    board = _board(297432, 5)
+    _check_invariants(board)
+    assert board.position == (0, 0)
+    assert board.size == BOARD_SIZE
+    assert board.max_depth == 5
