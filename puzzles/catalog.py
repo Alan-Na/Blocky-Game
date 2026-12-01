@@ -86,5 +86,7 @@ PUZZLES: list[Puzzle] = [
            goal='perimeter', colour='Pacific Point', moves=5),
     Puzzle(number=39, name='Hollow Bridge', seed=901755, max_depth=3,
            goal='blob', colour='Real Red', moves=5),
+    Puzzle(number=40, name='Restless Lantern', seed=242068, max_depth=2,
+           goal='perimeter', colour='Old Olive', moves=5),
     # New puzzles are appended above this line.
 ]
