@@ -622,3 +622,15 @@ def test_copy_independence_seed404824_depth3() -> None:
     duplicate.rotate(ROT_CW)
     duplicate.swap(SWAP_HORZ)
     assert board == _board(404824, 3)
+
+
+def test_colour_conservation_seed154000_depth4() -> None:
+    """Swaps and rotations move cells around without changing colour counts."""
+    board = _board(154000, 4)
+    before = _colour_counts(board)
+    assert board.swap(SWAP_HORZ)
+    assert board.rotate(ROT_CW)
+    assert board.swap(SWAP_VERT)
+    assert board.rotate(ROT_CCW)
+    assert _colour_counts(board) == before
+    _check_invariants(board)
