@@ -84,5 +84,7 @@ PUZZLES: list[Puzzle] = [
            goal='perimeter', colour='Pacific Point', moves=5),
     Puzzle(number=38, name='Sunken Garden', seed=436758, max_depth=3,
            goal='perimeter', colour='Pacific Point', moves=5),
+    Puzzle(number=39, name='Hollow Bridge', seed=901755, max_depth=3,
+           goal='blob', colour='Real Red', moves=5),
     # New puzzles are appended above this line.
 ]
