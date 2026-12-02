@@ -92,5 +92,7 @@ PUZZLES: list[Puzzle] = [
            goal='perimeter', colour='Pacific Point', moves=5),
     Puzzle(number=42, name='Spiral Terrace', seed=138156, max_depth=3,
            goal='blob', colour='Real Red', moves=6),
+    Puzzle(number=43, name='Hidden Courtyard', seed=405673, max_depth=2,
+           goal='perimeter', colour='Pacific Point', moves=5),
     # New puzzles are appended above this line.
 ]
