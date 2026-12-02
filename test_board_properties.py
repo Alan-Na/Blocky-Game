@@ -664,3 +664,13 @@ def test_flatten_shape_seed66896_depth4() -> None:
     for column in grid:
         assert len(column) == cells
         assert all(cell in COLOUR_LIST for cell in column)
+
+
+def test_rotation_cycle_seed652967_depth5() -> None:
+    """Four clockwise rotations bring the board back to where it started."""
+    board = _board(652967, 5)
+    original = board.create_copy()
+    for _ in range(4):
+        assert board.rotate(ROT_CW)
+    assert board == original
+    _check_invariants(board)
