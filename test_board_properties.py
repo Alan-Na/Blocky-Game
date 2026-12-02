@@ -644,3 +644,13 @@ def test_flatten_shape_seed588651_depth5() -> None:
     for column in grid:
         assert len(column) == cells
         assert all(cell in COLOUR_LIST for cell in column)
+
+
+def test_blob_bound_seed165492_depth3() -> None:
+    """No blob is larger than the number of cells of its colour."""
+    board = _board(165492, 3)
+    counts = _colour_counts(board)
+    for colour in COLOUR_LIST:
+        score = BlobGoal(colour).score(board)
+        assert score <= counts[colour]
+        assert (score > 0) == (counts[colour] > 0)
