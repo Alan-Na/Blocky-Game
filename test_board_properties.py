@@ -693,3 +693,14 @@ def test_invariants_seed690116_depth3() -> None:
     assert board.position == (0, 0)
     assert board.size == BOARD_SIZE
     assert board.max_depth == 3
+
+
+def test_double_swap_seed441339_depth2() -> None:
+    """Swapping twice in the same direction leaves the board unchanged."""
+    for direction in (SWAP_HORZ, SWAP_VERT):
+        board = _board(441339, 2)
+        original = board.create_copy()
+        assert board.swap(direction)
+        _check_invariants(board)
+        assert board.swap(direction)
+        assert board == original
