@@ -714,3 +714,13 @@ def test_blob_bound_seed803083_depth2() -> None:
         score = BlobGoal(colour).score(board)
         assert score <= counts[colour]
         assert (score > 0) == (counts[colour] > 0)
+
+
+def test_rotation_undo_seed375387_depth3() -> None:
+    """A counter-clockwise rotation undoes a clockwise one."""
+    board = _board(375387, 3)
+    original = board.create_copy()
+    assert board.rotate(ROT_CW)
+    _check_invariants(board)
+    assert board.rotate(ROT_CCW)
+    assert board == original
