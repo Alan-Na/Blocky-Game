@@ -96,5 +96,7 @@ PUZZLES: list[Puzzle] = [
            goal='perimeter', colour='Pacific Point', moves=5),
     Puzzle(number=44, name='Restless Canyon', seed=120759, max_depth=2,
            goal='perimeter', colour='Real Red', moves=3),
+    Puzzle(number=45, name='Hidden Ridge', seed=213185, max_depth=3,
+           goal='blob', colour='Pacific Point', moves=4),
     # New puzzles are appended above this line.
 ]
