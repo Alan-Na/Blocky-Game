@@ -102,5 +102,7 @@ PUZZLES: list[Puzzle] = [
            goal='perimeter', colour='Real Red', moves=6),
     Puzzle(number=47, name='Mirrored Compass', seed=311857, max_depth=3,
            goal='perimeter', colour='Daffodil Delight', moves=4),
+    Puzzle(number=48, name='Restless Prism', seed=642542, max_depth=3,
+           goal='perimeter', colour='Old Olive', moves=7),
     # New puzzles are appended above this line.
 ]
