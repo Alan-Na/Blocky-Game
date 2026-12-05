@@ -98,5 +98,7 @@ PUZZLES: list[Puzzle] = [
            goal='perimeter', colour='Real Red', moves=3),
     Puzzle(number=45, name='Hidden Ridge', seed=213185, max_depth=3,
            goal='blob', colour='Pacific Point', moves=4),
+    Puzzle(number=46, name='Lonely Ridge', seed=954235, max_depth=3,
+           goal='perimeter', colour='Real Red', moves=6),
     # New puzzles are appended above this line.
 ]
