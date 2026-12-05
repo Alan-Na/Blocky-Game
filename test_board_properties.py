@@ -769,3 +769,15 @@ def test_double_swap_seed815230_depth4() -> None:
         _check_invariants(board)
         assert board.swap(direction)
         assert board == original
+
+
+def test_copy_independence_seed628674_depth3() -> None:
+    """A copy equals the board but shares none of its blocks."""
+    board = _board(628674, 3)
+    duplicate = board.create_copy()
+    assert duplicate == board
+    assert not ({id(b) for b in _blocks(board)}
+                & {id(b) for b in _blocks(duplicate)})
+    duplicate.rotate(ROT_CW)
+    duplicate.swap(SWAP_HORZ)
+    assert board == _board(628674, 3)
