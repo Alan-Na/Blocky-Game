@@ -724,3 +724,15 @@ def test_rotation_undo_seed375387_depth3() -> None:
     _check_invariants(board)
     assert board.rotate(ROT_CCW)
     assert board == original
+
+
+def test_colour_conservation_seed492958_depth4() -> None:
+    """Swaps and rotations move cells around without changing colour counts."""
+    board = _board(492958, 4)
+    before = _colour_counts(board)
+    assert board.swap(SWAP_HORZ)
+    assert board.rotate(ROT_CW)
+    assert board.swap(SWAP_VERT)
+    assert board.rotate(ROT_CCW)
+    assert _colour_counts(board) == before
+    _check_invariants(board)
