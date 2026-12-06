@@ -781,3 +781,13 @@ def test_copy_independence_seed628674_depth3() -> None:
     duplicate.rotate(ROT_CW)
     duplicate.swap(SWAP_HORZ)
     assert board == _board(628674, 3)
+
+
+def test_rotation_scores_seed818828_depth2() -> None:
+    """Rotating the whole board leaves every goal score unchanged."""
+    board = _board(818828, 2)
+    goals = [goal(colour) for goal in (PerimeterGoal, BlobGoal)
+             for colour in COLOUR_LIST]
+    before = [goal.score(board) for goal in goals]
+    assert board.rotate(ROT_CW)
+    assert [goal.score(board) for goal in goals] == before
