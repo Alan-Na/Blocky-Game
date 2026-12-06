@@ -791,3 +791,12 @@ def test_rotation_scores_seed818828_depth2() -> None:
     before = [goal.score(board) for goal in goals]
     assert board.rotate(ROT_CW)
     assert [goal.score(board) for goal in goals] == before
+
+
+def test_invariants_seed2712_depth5() -> None:
+    """A freshly generated board satisfies every Block invariant."""
+    board = _board(2712, 5)
+    _check_invariants(board)
+    assert board.position == (0, 0)
+    assert board.size == BOARD_SIZE
+    assert board.max_depth == 5
