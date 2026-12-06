@@ -817,3 +817,15 @@ def test_combine_majority_seed62494_depth4() -> None:
             assert block.colour == winners[0]
             assert not block.children
     _check_invariants(board)
+
+
+def test_colour_conservation_seed115547_depth5() -> None:
+    """Swaps and rotations move cells around without changing colour counts."""
+    board = _board(115547, 5)
+    before = _colour_counts(board)
+    assert board.swap(SWAP_HORZ)
+    assert board.rotate(ROT_CW)
+    assert board.swap(SWAP_VERT)
+    assert board.rotate(ROT_CCW)
+    assert _colour_counts(board) == before
+    _check_invariants(board)
