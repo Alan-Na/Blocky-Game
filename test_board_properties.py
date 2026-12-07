@@ -873,3 +873,13 @@ def test_copy_independence_seed39419_depth4() -> None:
     duplicate.rotate(ROT_CW)
     duplicate.swap(SWAP_HORZ)
     assert board == _board(39419, 4)
+
+
+def test_rotation_undo_seed63529_depth4() -> None:
+    """A counter-clockwise rotation undoes a clockwise one."""
+    board = _board(63529, 4)
+    original = board.create_copy()
+    assert board.rotate(ROT_CW)
+    _check_invariants(board)
+    assert board.rotate(ROT_CCW)
+    assert board == original
