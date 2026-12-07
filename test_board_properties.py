@@ -883,3 +883,12 @@ def test_rotation_undo_seed63529_depth4() -> None:
     _check_invariants(board)
     assert board.rotate(ROT_CCW)
     assert board == original
+
+
+def test_invariants_seed47642_depth5() -> None:
+    """A freshly generated board satisfies every Block invariant."""
+    board = _board(47642, 5)
+    _check_invariants(board)
+    assert board.position == (0, 0)
+    assert board.size == BOARD_SIZE
+    assert board.max_depth == 5
