@@ -106,5 +106,7 @@ PUZZLES: list[Puzzle] = [
            goal='perimeter', colour='Old Olive', moves=7),
     Puzzle(number=49, name='Broken Lantern', seed=828657, max_depth=4,
            goal='blob', colour='Daffodil Delight', moves=5),
+    Puzzle(number=50, name='Narrow Meadow', seed=515123, max_depth=2,
+           goal='perimeter', colour='Pacific Point', moves=5),
     # New puzzles are appended above this line.
 ]
