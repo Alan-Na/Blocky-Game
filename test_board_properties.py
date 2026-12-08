@@ -925,3 +925,13 @@ def test_leaf_actions_seed230839_depth2() -> None:
         else:
             assert leaf.smashable()
             assert not leaf.paint(other)
+
+
+def test_rotation_cycle_seed494535_depth4() -> None:
+    """Four clockwise rotations bring the board back to where it started."""
+    board = _board(494535, 4)
+    original = board.create_copy()
+    for _ in range(4):
+        assert board.rotate(ROT_CW)
+    assert board == original
+    _check_invariants(board)
