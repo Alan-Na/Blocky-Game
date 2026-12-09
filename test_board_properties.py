@@ -972,3 +972,15 @@ def test_flatten_shape_seed183699_depth5() -> None:
     for column in grid:
         assert len(column) == cells
         assert all(cell in COLOUR_LIST for cell in column)
+
+
+def test_colour_conservation_seed108710_depth5() -> None:
+    """Swaps and rotations move cells around without changing colour counts."""
+    board = _board(108710, 5)
+    before = _colour_counts(board)
+    assert board.swap(SWAP_HORZ)
+    assert board.rotate(ROT_CW)
+    assert board.swap(SWAP_VERT)
+    assert board.rotate(ROT_CCW)
+    assert _colour_counts(board) == before
+    _check_invariants(board)
