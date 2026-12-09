@@ -962,3 +962,13 @@ def test_rotation_undo_seed251223_depth2() -> None:
     _check_invariants(board)
     assert board.rotate(ROT_CCW)
     assert board == original
+
+
+def test_flatten_shape_seed183699_depth5() -> None:
+    """Flattening gives a square grid of palette colours, 2**depth wide."""
+    grid = flatten(_board(183699, 5))
+    cells = 2 ** 5
+    assert len(grid) == cells
+    for column in grid:
+        assert len(column) == cells
+        assert all(cell in COLOUR_LIST for cell in column)
