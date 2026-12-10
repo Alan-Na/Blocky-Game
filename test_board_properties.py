@@ -993,3 +993,15 @@ def test_invariants_seed577910_depth5() -> None:
     assert board.position == (0, 0)
     assert board.size == BOARD_SIZE
     assert board.max_depth == 5
+
+
+def test_copy_independence_seed996656_depth2() -> None:
+    """A copy equals the board but shares none of its blocks."""
+    board = _board(996656, 2)
+    duplicate = board.create_copy()
+    assert duplicate == board
+    assert not ({id(b) for b in _blocks(board)}
+                & {id(b) for b in _blocks(duplicate)})
+    duplicate.rotate(ROT_CW)
+    duplicate.swap(SWAP_HORZ)
+    assert board == _board(996656, 2)
