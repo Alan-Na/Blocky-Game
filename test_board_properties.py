@@ -1005,3 +1005,13 @@ def test_copy_independence_seed996656_depth2() -> None:
     duplicate.rotate(ROT_CW)
     duplicate.swap(SWAP_HORZ)
     assert board == _board(996656, 2)
+
+
+def test_flatten_shape_seed648595_depth3() -> None:
+    """Flattening gives a square grid of palette colours, 2**depth wide."""
+    grid = flatten(_board(648595, 3))
+    cells = 2 ** 3
+    assert len(grid) == cells
+    for column in grid:
+        assert len(column) == cells
+        assert all(cell in COLOUR_LIST for cell in column)
