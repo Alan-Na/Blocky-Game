@@ -984,3 +984,12 @@ def test_colour_conservation_seed108710_depth5() -> None:
     assert board.rotate(ROT_CCW)
     assert _colour_counts(board) == before
     _check_invariants(board)
+
+
+def test_invariants_seed577910_depth5() -> None:
+    """A freshly generated board satisfies every Block invariant."""
+    board = _board(577910, 5)
+    _check_invariants(board)
+    assert board.position == (0, 0)
+    assert board.size == BOARD_SIZE
+    assert board.max_depth == 5
