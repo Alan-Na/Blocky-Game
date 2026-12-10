@@ -118,5 +118,7 @@ PUZZLES: list[Puzzle] = [
            goal='blob', colour='Old Olive', moves=8),
     Puzzle(number=55, name='Tangled Grove', seed=469702, max_depth=3,
            goal='perimeter', colour='Pacific Point', moves=4),
+    Puzzle(number=56, name='Lonely Station', seed=213001, max_depth=2,
+           goal='perimeter', colour='Old Olive', moves=5),
     # New puzzles are appended above this line.
 ]
