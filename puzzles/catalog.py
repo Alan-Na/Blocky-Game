@@ -114,5 +114,7 @@ PUZZLES: list[Puzzle] = [
            goal='perimeter', colour='Pacific Point', moves=5),
     Puzzle(number=53, name='Hollow Gallery', seed=412877, max_depth=2,
            goal='perimeter', colour='Old Olive', moves=4),
+    Puzzle(number=54, name='Sunken Gallery', seed=761442, max_depth=4,
+           goal='blob', colour='Old Olive', moves=8),
     # New puzzles are appended above this line.
 ]
