@@ -1042,3 +1042,13 @@ def test_flatten_shape_seed119591_depth5() -> None:
     for column in grid:
         assert len(column) == cells
         assert all(cell in COLOUR_LIST for cell in column)
+
+
+def test_rotation_undo_seed147192_depth2() -> None:
+    """A counter-clockwise rotation undoes a clockwise one."""
+    board = _board(147192, 2)
+    original = board.create_copy()
+    assert board.rotate(ROT_CW)
+    _check_invariants(board)
+    assert board.rotate(ROT_CCW)
+    assert board == original
