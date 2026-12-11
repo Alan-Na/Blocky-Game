@@ -1032,3 +1032,13 @@ def test_combine_majority_seed671020_depth3() -> None:
             assert block.colour == winners[0]
             assert not block.children
     _check_invariants(board)
+
+
+def test_flatten_shape_seed119591_depth5() -> None:
+    """Flattening gives a square grid of palette colours, 2**depth wide."""
+    grid = flatten(_board(119591, 5))
+    cells = 2 ** 5
+    assert len(grid) == cells
+    for column in grid:
+        assert len(column) == cells
+        assert all(cell in COLOUR_LIST for cell in column)
