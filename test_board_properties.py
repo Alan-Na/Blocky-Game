@@ -1062,3 +1062,20 @@ def test_flatten_shape_seed336128_depth2() -> None:
     for column in grid:
         assert len(column) == cells
         assert all(cell in COLOUR_LIST for cell in column)
+
+
+def test_combine_majority_seed882444_depth3() -> None:
+    """Combining keeps the most common child colour and refuses ties."""
+    board = _board(882444, 3)
+    parents = [b for b in _blocks(board)
+               if b.children and all(not c.children for c in b.children)]
+    assert parents
+    for block in parents:
+        counts = Counter(child.colour for child in block.children)
+        top = max(counts.values())
+        winners = [colour for colour, n in counts.items() if n == top]
+        assert block.combine() == (len(winners) == 1)
+        if len(winners) == 1:
+            assert block.colour == winners[0]
+            assert not block.children
+    _check_invariants(board)
