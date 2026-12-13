@@ -124,5 +124,7 @@ PUZZLES: list[Puzzle] = [
            goal='perimeter', colour='Pacific Point', moves=6),
     Puzzle(number=58, name='Twisted Quarry', seed=114354, max_depth=4,
            goal='perimeter', colour='Pacific Point', moves=9),
+    Puzzle(number=59, name='Twisted Gallery', seed=962529, max_depth=2,
+           goal='perimeter', colour='Old Olive', moves=5),
     # New puzzles are appended above this line.
 ]
