@@ -1105,3 +1105,15 @@ def test_leaf_actions_seed351245_depth3() -> None:
         else:
             assert leaf.smashable()
             assert not leaf.paint(other)
+
+
+def test_copy_independence_seed876947_depth4() -> None:
+    """A copy equals the board but shares none of its blocks."""
+    board = _board(876947, 4)
+    duplicate = board.create_copy()
+    assert duplicate == board
+    assert not ({id(b) for b in _blocks(board)}
+                & {id(b) for b in _blocks(duplicate)})
+    duplicate.rotate(ROT_CW)
+    duplicate.swap(SWAP_HORZ)
+    assert board == _board(876947, 4)
