@@ -1117,3 +1117,12 @@ def test_copy_independence_seed876947_depth4() -> None:
     duplicate.rotate(ROT_CW)
     duplicate.swap(SWAP_HORZ)
     assert board == _board(876947, 4)
+
+
+def test_invariants_seed760177_depth5() -> None:
+    """A freshly generated board satisfies every Block invariant."""
+    board = _board(760177, 5)
+    _check_invariants(board)
+    assert board.position == (0, 0)
+    assert board.size == BOARD_SIZE
+    assert board.max_depth == 5
