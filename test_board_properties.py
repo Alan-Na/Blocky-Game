@@ -1126,3 +1126,15 @@ def test_invariants_seed760177_depth5() -> None:
     assert board.position == (0, 0)
     assert board.size == BOARD_SIZE
     assert board.max_depth == 5
+
+
+def test_colour_conservation_seed999830_depth5() -> None:
+    """Swaps and rotations move cells around without changing colour counts."""
+    board = _board(999830, 5)
+    before = _colour_counts(board)
+    assert board.swap(SWAP_HORZ)
+    assert board.rotate(ROT_CW)
+    assert board.swap(SWAP_VERT)
+    assert board.rotate(ROT_CCW)
+    assert _colour_counts(board) == before
+    _check_invariants(board)
