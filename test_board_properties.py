@@ -1217,3 +1217,13 @@ def test_blob_bound_seed614492_depth2() -> None:
         score = BlobGoal(colour).score(board)
         assert score <= counts[colour]
         assert (score > 0) == (counts[colour] > 0)
+
+
+def test_blob_bound_seed506209_depth2() -> None:
+    """No blob is larger than the number of cells of its colour."""
+    board = _board(506209, 2)
+    counts = _colour_counts(board)
+    for colour in COLOUR_LIST:
+        score = BlobGoal(colour).score(board)
+        assert score <= counts[colour]
+        assert (score > 0) == (counts[colour] > 0)
