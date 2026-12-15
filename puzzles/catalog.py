@@ -132,5 +132,7 @@ PUZZLES: list[Puzzle] = [
            goal='perimeter', colour='Real Red', moves=6),
     Puzzle(number=62, name='Shifting Bridge', seed=389246, max_depth=4,
            goal='perimeter', colour='Real Red', moves=5),
+    Puzzle(number=63, name='Lonely Courtyard', seed=834378, max_depth=3,
+           goal='perimeter', colour='Old Olive', moves=5),
     # New puzzles are appended above this line.
 ]
