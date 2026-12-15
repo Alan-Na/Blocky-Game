@@ -1191,3 +1191,19 @@ def test_perimeter_total_seed666824_depth3() -> None:
     scores = [PerimeterGoal(colour).score(board) for colour in COLOUR_LIST]
     assert all(0 <= score <= 4 * cells for score in scores)
     assert sum(scores) == 4 * cells
+
+
+def test_leaf_actions_seed656782_depth2() -> None:
+    """Only max-depth leaves take paint; shallower leaves can still be smashed."""
+    board = _board(656782, 2)
+    for leaf in _leaves(board):
+        other = next(c for c in COLOUR_LIST if c != leaf.colour)
+        if leaf.level == 2:
+            assert not leaf.smashable()
+            assert not leaf.smash()
+            assert leaf.paint(other)
+            assert leaf.colour == other
+            assert not leaf.paint(other)
+        else:
+            assert leaf.smashable()
+            assert not leaf.paint(other)
