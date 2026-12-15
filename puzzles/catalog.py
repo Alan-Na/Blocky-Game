@@ -130,5 +130,7 @@ PUZZLES: list[Puzzle] = [
            goal='blob', colour='Old Olive', moves=7),
     Puzzle(number=61, name='Shifting Island', seed=237473, max_depth=4,
            goal='perimeter', colour='Real Red', moves=6),
+    Puzzle(number=62, name='Shifting Bridge', seed=389246, max_depth=4,
+           goal='perimeter', colour='Real Red', moves=5),
     # New puzzles are appended above this line.
 ]
