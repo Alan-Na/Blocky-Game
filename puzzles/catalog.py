@@ -134,5 +134,7 @@ PUZZLES: list[Puzzle] = [
            goal='perimeter', colour='Real Red', moves=5),
     Puzzle(number=63, name='Lonely Courtyard', seed=834378, max_depth=3,
            goal='perimeter', colour='Old Olive', moves=5),
+    Puzzle(number=64, name='Restless Station', seed=324034, max_depth=2,
+           goal='blob', colour='Old Olive', moves=3),
     # New puzzles are appended above this line.
 ]
