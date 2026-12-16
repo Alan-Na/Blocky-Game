@@ -1259,3 +1259,12 @@ def test_leaf_actions_seed64501_depth4() -> None:
         else:
             assert leaf.smashable()
             assert not leaf.paint(other)
+
+
+def test_invariants_seed387751_depth4() -> None:
+    """A freshly generated board satisfies every Block invariant."""
+    board = _board(387751, 4)
+    _check_invariants(board)
+    assert board.position == (0, 0)
+    assert board.size == BOARD_SIZE
+    assert board.max_depth == 4
