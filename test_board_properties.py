@@ -1243,3 +1243,19 @@ def test_leaf_actions_seed914584_depth5() -> None:
         else:
             assert leaf.smashable()
             assert not leaf.paint(other)
+
+
+def test_leaf_actions_seed64501_depth4() -> None:
+    """Only max-depth leaves take paint; shallower leaves can still be smashed."""
+    board = _board(64501, 4)
+    for leaf in _leaves(board):
+        other = next(c for c in COLOUR_LIST if c != leaf.colour)
+        if leaf.level == 4:
+            assert not leaf.smashable()
+            assert not leaf.smash()
+            assert leaf.paint(other)
+            assert leaf.colour == other
+            assert not leaf.paint(other)
+        else:
+            assert leaf.smashable()
+            assert not leaf.paint(other)
