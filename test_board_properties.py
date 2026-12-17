@@ -1306,3 +1306,12 @@ def test_invariants_seed28427_depth3() -> None:
     assert board.position == (0, 0)
     assert board.size == BOARD_SIZE
     assert board.max_depth == 3
+
+
+def test_perimeter_total_seed671530_depth2() -> None:
+    """Perimeter scores over the whole palette add up to the perimeter length."""
+    board = _board(671530, 2)
+    cells = 2 ** 2
+    scores = [PerimeterGoal(colour).score(board) for colour in COLOUR_LIST]
+    assert all(0 <= score <= 4 * cells for score in scores)
+    assert sum(scores) == 4 * cells
