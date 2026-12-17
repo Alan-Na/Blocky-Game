@@ -136,5 +136,7 @@ PUZZLES: list[Puzzle] = [
            goal='perimeter', colour='Old Olive', moves=5),
     Puzzle(number=64, name='Restless Station', seed=324034, max_depth=2,
            goal='blob', colour='Old Olive', moves=3),
+    Puzzle(number=65, name='Copper Canyon', seed=652689, max_depth=4,
+           goal='perimeter', colour='Old Olive', moves=9),
     # New puzzles are appended above this line.
 ]
