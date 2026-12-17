@@ -1277,3 +1277,13 @@ def test_invariants_seed519519_depth5() -> None:
     assert board.position == (0, 0)
     assert board.size == BOARD_SIZE
     assert board.max_depth == 5
+
+
+def test_blob_bound_seed66101_depth4() -> None:
+    """No blob is larger than the number of cells of its colour."""
+    board = _board(66101, 4)
+    counts = _colour_counts(board)
+    for colour in COLOUR_LIST:
+        score = BlobGoal(colour).score(board)
+        assert score <= counts[colour]
+        assert (score > 0) == (counts[colour] > 0)
