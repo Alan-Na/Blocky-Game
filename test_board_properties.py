@@ -1287,3 +1287,13 @@ def test_blob_bound_seed66101_depth4() -> None:
         score = BlobGoal(colour).score(board)
         assert score <= counts[colour]
         assert (score > 0) == (counts[colour] > 0)
+
+
+def test_rotation_cycle_seed55230_depth5() -> None:
+    """Four clockwise rotations bring the board back to where it started."""
+    board = _board(55230, 5)
+    original = board.create_copy()
+    for _ in range(4):
+        assert board.rotate(ROT_CW)
+    assert board == original
+    _check_invariants(board)
