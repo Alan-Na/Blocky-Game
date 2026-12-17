@@ -1268,3 +1268,12 @@ def test_invariants_seed387751_depth4() -> None:
     assert board.position == (0, 0)
     assert board.size == BOARD_SIZE
     assert board.max_depth == 4
+
+
+def test_invariants_seed519519_depth5() -> None:
+    """A freshly generated board satisfies every Block invariant."""
+    board = _board(519519, 5)
+    _check_invariants(board)
+    assert board.position == (0, 0)
+    assert board.size == BOARD_SIZE
+    assert board.max_depth == 5
