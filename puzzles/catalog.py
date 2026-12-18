@@ -138,5 +138,7 @@ PUZZLES: list[Puzzle] = [
            goal='blob', colour='Old Olive', moves=3),
     Puzzle(number=65, name='Copper Canyon', seed=652689, max_depth=4,
            goal='perimeter', colour='Old Olive', moves=9),
+    Puzzle(number=66, name='Silent Terrace', seed=642863, max_depth=3,
+           goal='perimeter', colour='Pacific Point', moves=5),
     # New puzzles are appended above this line.
 ]
