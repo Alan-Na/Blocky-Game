@@ -1355,3 +1355,13 @@ def test_colour_conservation_seed979754_depth2() -> None:
     assert board.rotate(ROT_CCW)
     assert _colour_counts(board) == before
     _check_invariants(board)
+
+
+def test_rotation_scores_seed159480_depth3() -> None:
+    """Rotating the whole board leaves every goal score unchanged."""
+    board = _board(159480, 3)
+    goals = [goal(colour) for goal in (PerimeterGoal, BlobGoal)
+             for colour in COLOUR_LIST]
+    before = [goal.score(board) for goal in goals]
+    assert board.rotate(ROT_CW)
+    assert [goal.score(board) for goal in goals] == before
