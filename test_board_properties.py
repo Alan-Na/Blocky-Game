@@ -1327,3 +1327,19 @@ def test_colour_conservation_seed370197_depth4() -> None:
     assert board.rotate(ROT_CCW)
     assert _colour_counts(board) == before
     _check_invariants(board)
+
+
+def test_leaf_actions_seed477991_depth3() -> None:
+    """Only max-depth leaves take paint; shallower leaves can still be smashed."""
+    board = _board(477991, 3)
+    for leaf in _leaves(board):
+        other = next(c for c in COLOUR_LIST if c != leaf.colour)
+        if leaf.level == 3:
+            assert not leaf.smashable()
+            assert not leaf.smash()
+            assert leaf.paint(other)
+            assert leaf.colour == other
+            assert not leaf.paint(other)
+        else:
+            assert leaf.smashable()
+            assert not leaf.paint(other)
