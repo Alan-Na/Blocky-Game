@@ -1315,3 +1315,15 @@ def test_perimeter_total_seed671530_depth2() -> None:
     scores = [PerimeterGoal(colour).score(board) for colour in COLOUR_LIST]
     assert all(0 <= score <= 4 * cells for score in scores)
     assert sum(scores) == 4 * cells
+
+
+def test_colour_conservation_seed370197_depth4() -> None:
+    """Swaps and rotations move cells around without changing colour counts."""
+    board = _board(370197, 4)
+    before = _colour_counts(board)
+    assert board.swap(SWAP_HORZ)
+    assert board.rotate(ROT_CW)
+    assert board.swap(SWAP_VERT)
+    assert board.rotate(ROT_CCW)
+    assert _colour_counts(board) == before
+    _check_invariants(board)
